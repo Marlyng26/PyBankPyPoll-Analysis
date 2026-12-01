@@ -1,71 +1,25 @@
 import csv
-
-def readFile(fileName):
-    dates = []
-    budget= []
-    with open(fileName) as csv_file:
-        next(csv_file)
-        csv_reader = csv.reader(csv_file, delimiter=',')
-
-        for row in csv_reader:
-            dates.append(row[0])
-            budget.append(row[1])
-                #print(f'\t{row[0]} date {row[1]} for profile/loss ')
-          
-    #print(f'Processed {line_count} lines.')
-    return dates,budget
+from pathlib import Path
 
 
+def main():
+    with Path(__file__).with_name("budget_data.csv").open(newline="") as source:
+        rows = list(csv.DictReader(source))
 
-dates,budget=      readFile('budget_data.csv')
-#Total months 
-print('total_num_months:' ,len(dates))
+    amounts = [int(row["Profit/Losses"]) for row in rows]
+    changes = [
+        (row["Date"], current - previous)
+        for row, previous, current in zip(rows[1:], amounts, amounts[1:])
+    ]
+    print(f"Total months: {len(rows)}")
+    print(f"Total: ${sum(amounts):,}")
+    if changes:
+        average = sum(change for _, change in changes) / len(changes)
+        print(f"Average change: ${average:,.2f}")
+        for label, choose in [("Greatest increase", max), ("Greatest decrease", min)]:
+            date, change = choose(changes, key=lambda entry: entry[1])
+            print(f"{label}: {date} (${change:,})")
 
-netprofitloss=0
-#for loop
-for x in budget:
-    netprofitloss+=int(x)
 
-print('total:',netprofitloss )
-
-#forloop for average change 
-# profit=0
-# loss=0
-# for x in budget:
-#     if x.startswith('-'):
-#         loss-=int(x)
-#     else:
-#         profit+=int(x)
-# print((profit-loss)/len(budget))       
-totalCount = len(budget)
-sumValues = 0
-sumChg = 0
-greatestInc = 0
-greatestDec = 0
-gInchDte = ""
-gDecDte = ""
-i = 0
-j = 1
-#average change 
-for value in budget:
-    sumValues = sumValues + int(value)
-    #calculate greatestst increase and decrease
-    if j < totalCount:
-        change = int(budget[j]) - int(budget[i])
-        if change > greatestInc:
-            greatestInc = change
-            gInchDte = dates[j]
-        if change < greatestDec:
-            greatestDec = change
-            gDecDte = dates[j]
-        sumChg = sumChg + change
-        i = i + 1
-        j = j + 1
-
-aveChg = sumChg / totalCount
-format_float = "{:.2f}".format(aveChg)
-print('average change:', format_float)
-
-#greatest increase
-print('greatest increase:',gInchDte, greatestInc)
-print('greates decrease:',gDecDte, greatestDec)
+if __name__ == "__main__":
+    main()
