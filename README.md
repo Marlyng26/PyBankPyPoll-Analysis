@@ -1,26 +1,16 @@
-In this challenge,  the responsibility of writing a Python script to analyze a company's financial records was given . [budget data.csv](PyBank/Resources/budget data.csv) is a set of financial data that it provided. Date and Profit/Losses are the two columns in the dataset.My  goal was to write a Python script that analyzes the records and computes the following:
+# Monthly finances and election returns in Python
 
-* This is the total number of months in the dataset.
+These two scripts answer different questions with the same tool, Python’s CSV reader.
 
-* Over the entire period, the net total amount of "Profit/Losses"
+**PyBank.** The budget file covers 86 months and totals $38,382,578 in net profit and losses. The biggest month-to-month improvement came in February 2012 ($1,926,159). The steepest drop came in September 2013 ($2,196,167). Across the 85 changes between months, the average was −$2,315.12.
 
-* Over the course of the period, calculate the changes in "Profit/Losses," then find the average of those changes.
+**PyPoll.** The election script counts each ballot by candidate, prints the vote shares, and reports the winner or a tie. It reads the file once, so the tally works with any number of candidates.
 
-* The year in which profits increased the most (date and amount)
+Run either script with Python 3 from the repository folder. Both use the standard library.
 
+```sh
+python PyBankComplete.py
+python PyPoll.py
+```
 
-Then in the following challenge, it was entrusted with assisting a tiny, rural community in modernizing its voting system.[election data.csv](PyPoll/Resources/election data.csv) was sent to me as a set of poll data. Voter ID, County, and Candidate make up the dataset's three columns. 
-
-* The number of votes cast in total.
-
-* A list of all the candidates who earned votes.
-*
-* * The number of votes each candidate received.
-
-* The amount of votes each candidate received in total.
-
-* The election winner determined by popular vote.
-
-
-
-The analysis provided that one had to be flexible. The codes sometimes do not work as intended or result in error due to minor discrepncies. This analysis provided one was attentive to detail was critical for growth as a coder. In addition, it required problem solving skills to accurately perfrom analysis. 
+[Budget data](budget_data.csv) · [Budget results](out_Budget_dat) · [Election data](election_data.csv)
